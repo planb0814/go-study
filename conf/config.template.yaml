@@ -1,0 +1,443 @@
+# go-study/server Global Configuration
+
+##################### common config  start ##########################################
+
+# zap logger configuration
+zap:
+  level: info
+  format: json
+  prefix: ""
+  director: ""
+  show-line: true
+  encode-level: LowercaseLevelEncoder
+  stacktrace-key: stacktrace
+  log-in-console: true
+
+# system configuration
+system:
+  env: ""
+  addr:
+  db-type: ""
+  oss-type: "" # 控制oss选择走本地还是 七牛等其他仓 自行增加其他oss仓可以在 server/utils/upload/upload.go 中 NewOss函数配置
+  use-redis: # 使用redis
+  use-nacos: # 使用nacos
+  use-mongo: # 使用mongo
+  use-kafka: # 使用kafka
+  use-multipoint:
+  # IP限制次数 一个小时15000次
+  iplimit-count:
+  #  IP限制一个小时
+  iplimit-time:
+  #  路由全局前缀
+  router-prefix: ""
+  # 接口验签key
+  sign-key: ""
+  # 接口验签key2 上面一个key不能暴露，需要一个备用的key
+  sign-key2: ""
+  current-region: ""
+
+webhook-system:
+  is-use:
+  router-prefix: ""
+
+version:
+  major: ""
+  minor: ""
+  patch: ""
+
+
+# captcha configuration
+captcha:
+  key-long:
+  img-width:
+  img-height:
+  open-captcha: # 0代表一直开启，大于0代表限制次数
+  open-captcha-timeout: # open-captcha大于0时才生效
+
+
+# 跨域配置
+# 需要配合 internal/initialize/router.go -> `Router.Use(middleware.CorsByRules())` 使用
+cors:
+  mode: allow-all # 放行模式: allow-all, 放行全部; whitelist, 白名单模式, 来自白名单内域名的请求添加 cors 头; strict-whitelist 严格白名单模式, 白名单外的请求一律拒绝
+  whitelist:
+    - allow-origin: example1.com
+      allow-headers: Content-Type,AccessToken,X-CSRF-Token, Authorization, Token,X-Token,X-User-Id
+      allow-methods: POST, GET
+      expose-headers: Content-Length, Access-Control-Allow-Origin, Access-Control-Allow-Headers, Content-Type
+      allow-credentials: true # 布尔值
+    - allow-origin: example2.com
+      allow-headers: content-type
+      allow-methods: GET, POST
+      expose-headers: Content-Length, Access-Control-Allow-Origin, Access-Control-Allow-Headers, Content-Type
+      allow-credentials: true # 布尔值
+
+##################### common config  end ##########################################
+
+
+# redis configuration
+redis:
+  db:
+  addr: ""
+  password: ""
+
+es:
+  is-use:
+  addr:
+    - ""
+  username: ""
+  password: ""
+
+is-open-cache: # 是否开启缓存
+
+# mysql connect configuration
+mysql:
+  path: ""
+  port: ""
+  config: ""
+  db-name: ""
+  username: ""
+  password: ""
+  max-idle-conns:
+  max-open-conns:
+  log-mode: ""
+  log-zap:
+
+db-list:
+  - disable: # 是否禁用
+    type: "" # 数据库的类型,目前仅支持 mysql
+    alias-name: "" # 数据库的名称,注意: alias-name 需要在db-list中唯一
+    path: ""
+    port: ""
+    config: ""
+    db-name: ""
+    username: ""
+    password: ""
+    max-idle-conns:
+    max-open-conns:
+    log-mode: ""
+    log-zap:
+
+Nacos:
+  LogLevel: ""
+  ServerHost: ""
+  ServerPort:
+  ServiceName: ""
+  ServiceGroup: ""
+  ServerIndex:
+
+aliyun-oss:
+  endpoint: ""
+  access-key-id: ""
+  access-key-secret: ""
+  bucket-name: ""
+  bucket-url: ""
+  base-path: ""
+
+
+## 业务相关的配置
+iot-dreame-url: ""
+dreame-config: ""
+iot-big-data-service-url: ""
+iot-domain: ""
+
+member-center-domain: ""
+iot-dreame-system: ""
+## 代理地址
+# proxy-url: ""
+
+cms-url: ""
+
+default-user-avatar: ""
+
+jwt-sign-key:
+  - key: ""
+  - key: ""
+
+jwt-expired-key:
+  - new-key: ""
+    old-key: ""
+    expired:
+
+# 小程序 appid、secret 配置
+applet:
+  dreame-mall:
+    app-id: ""
+    app-secret: ""
+    applet-type: ""
+  yx-mall:
+    app-id: ""
+    app-secret: ""
+    applet-type: ""
+
+email:
+  from: ""
+  nick-name: ""
+  secret: ""
+  host: ""
+  port:
+  is-ssl:
+
+kafka:
+  iot:
+    brokers:
+      - ""
+  mall:
+    brokers:
+      - ""
+    mall-log-topic: ""
+    mall-log-group: ""
+  smc:
+    brokers:
+      - ""
+    smc-business-topic: ""
+    smc-business-group: ""
+    is-open:
+  iot-push-msg:
+    brokers:
+      - ""
+    business-topic: ""
+    business-group: ""
+    is-open:
+  ad-attribution-common:
+    brokers:
+      - ""
+    ad-attribution-common-topic: ""
+    ad-attribution-common-group: ""
+    is-open:
+  ad-attribution:
+    brokers:
+      - ""
+    ad-attribution-topic: ""
+    ad-attribution-group: ""
+    is-open:
+  batch-send-coupon:
+    brokers:
+      - ""
+    business-topic: ""
+    business-group: ""
+    is-open:
+  mall-node:
+    brokers:
+      - ""
+    mall-node-topic: ""
+    mall-node-group: ""
+    is-open:
+
+ruiyun-service:
+  url: ""
+  secret-key: ""
+  tenant: ""
+  appid: ""
+
+# rocket-mq:
+#   endpoint: ""
+#   access_key: ""
+#   access_secret: ""
+#   is_open:
+#   search:
+#     topic: ""
+#     group: ""
+
+yunzhanghu-config:
+  broker-id: ""
+  dealer-id:
+  app-key: ""
+  des3-key: ""
+  yun-public-key: ""
+  yun-private-key: ""
+
+
+# IP 白名单，支持IP或IP段 多个IP以英文逗号隔开；例如127.0.0.1,127.0.0.2
+# 使用 IP 白名单
+white-list:
+  use:
+  ip-list: ""
+
+# 班牛配置
+banniu:
+  app-secret: ""
+  access-token: ""
+  app-key: ""
+  api-base-url: ""
+  store-id: ""
+  tenant-id: ""
+  sales-tax-regist-no: ""
+  sales-company-name: ""
+
+
+# E3Plus配置
+e3plus:
+  api: ""
+  private-key: ""
+
+middleware:
+  close_notify:
+
+content-default-tag-id:
+
+
+#业务字段，用于查询累计邀请购买中表t_osource_r_2025的ctime时间
+order-source-ctime:
+
+iot-mqtt-mall-log-url: ""
+
+user-Official-icon: ""
+user-employee-icon: ""
+user-star-icon: ""
+
+user-black-icon: ""
+user-yellow-icon: ""
+user-blue-icon: ""
+user-purple-icon: ""
+
+iot-push-msg-service-url: ""
+
+iot-sys-user-info:
+  username: ""
+  pwd: ""
+  aes-key: ""
+  uid: ""
+
+iot-device-config:
+  username: ""
+  pwd: ""
+  dreame-meta: ""
+  dreame-rlc: ""
+
+
+data-ease-url: ""
+
+cocreate-topic-id:
+
+sign-map:
+  a_1525857942: ""
+  p_1643028263: ""
+  p_1643028439: ""
+  p_1643028386: ""
+  p_1619681152: ""
+  m_1622804151: ""
+  p_1644549157: ""
+  a_1643028263: ""
+  i_1643028386: ""
+  x_1698595200: ""
+  a_1712037350: ""
+  i_1712037455: ""
+  p_1744612441: ""
+  p_1712037068: ""
+  a_1643178000: ""
+  i_1643178026: ""
+  a_1664246268: ""
+  i_1666147923: ""
+  yx_a_1757920832: ""
+  yx_i_1757920833: ""
+  yx_wa_1757554882: ""
+  yx_a_1757554813: ""
+  yx_i_1757554865: ""
+  yx_wi_1757554888: ""
+  yx_p_1757555065: ""
+  gf_a_1757555376: ""
+  gf_i_1757555377: ""
+  gf_wa_1757555378: ""
+  gf_wi_1757555379: ""
+  gf_p_1757555380: ""
+  pt_a_1757555401: ""
+  pt_i_1757555402: ""
+  pt_wa_1757555403: ""
+  pt_wi_1757555404: ""
+  pt_p_1757555405: ""
+  zx_a_1757555443: ""
+  zx_i_1757555444: ""
+  zx_wa_1757555445: ""
+  zx_wi_1757555446: ""
+  zx_p_1757555447: ""
+  jh_1785211200: ""
+
+iot-header:
+  Dreame-internal: ""
+
+# Go 调用 PHP 商城内部私有接口（/internal-go/*），密钥须与 PHP go_private_api 配置一致。
+go-private-api:
+  base-url: ""
+  app-id: ""
+  secret: ""
+  timeout: ""
+
+meituan-config:
+  base-url: ""
+  app-key: ""
+  secret-key: ""
+  query-coupon-path: ""
+  get-referral-link-path: ""
+
+# 国补相关配置
+chinaums-config:
+  base-url: ""
+  sign-key: ""
+  secret-key: ""
+  activity-code: ""
+  msg-src: ""
+  channel: ""
+  sp-chnl-no: ""
+
+# 小智（熊洞）回收
+xz-trade-in:
+  url: ""
+  url2: ""
+  appkey: ""
+  secret: ""
+
+# 银行商品后台配置。前端只传银行编码，platform-id 与 price-type 由服务端解析。
+istm-product-config:
+  banks:
+    bocom:
+      name: ""
+      platform-id:
+      price-type:
+      brand-id: ""
+      brand-name: ""
+      base-url: ""
+      app-id: ""
+      secret: ""
+      client-id: ""
+      vendor-id: ""
+      public-key: ""
+      timeout: ""
+      goods_detail_url: ""
+      enabled:
+      disclaimer:
+        version: ""
+        title: ""
+        content: ""
+        service-phone: ""
+    # ccb:
+    #   name: ""
+    #   platform-id:
+    #   price-type:
+    #   enabled:
+
+dreame-pay:
+  base-url: ""
+  sign-key: ""
+  project: ""
+  tenant-id: ""
+  platform-no: ""
+  pay-type-mapping:
+    "20":
+      pay-channel:
+      pay-method:
+  order-channel: ""
+  order-async-url: ""
+  pay-expire-seconds:
+  timeout: ""
+
+# 微链接短链。app-key 仅服务端使用，非会员账号有次数限制。
+weiurl:
+  base-url: ""
+  app-key: ""
+  timeout: ""
+  # 仅允许以下域名的长链生成短链（含子域）
+  allowed-url-domains:
+    - ""
+  # Web 调用时校验 Origin/Referer；未带头则放行（原生 App）
+  allowed-request-domains:
+    - ""

@@ -1,0 +1,18 @@
+{
+  "Port": "",
+  "DBUserName": "",
+  "DBPassword": "",
+  "DBIp": "",
+  "DBPort": "",
+  "DBName": "",
+  "Table": "",
+  "DBConst": "",
+  "ModuleName": "",
+  "ModelPath": "",
+  "BizPath": "",
+  "ServicePath": "",
+  "ApiPath": "",
+  "RouterPath": "",
+  "RequestPath": "",
+  "ResponsePath": ""
+}

@@ -1,0 +1,16 @@
+main.exe
+dreame-mall.exe
+*.exe
+runtime
+.cursor
+.github/
+.idea
+.idea/*
+.vscode
+.github/
+conf/config.yaml
+conf/config.prod.yaml
+export/
+/cmd/demo/*
+
+.git_hooks/
